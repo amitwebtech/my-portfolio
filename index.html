@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amit Sharma | Software Engineer & Data Analyst</title>
+    
+    <!-- Tailwind CSS (CDN for Development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: "#0a0f1a",
+                        primary: "#38bdf8",
+                        secondary: "#818cf8",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0a0f1a;
+            color: white;
+            overflow-x: hidden;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-white relative">
+
+    <!-- Background Gradients -->
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-dark/50 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                AS.
+            </span>
+            <div class="space-x-6 text-sm font-medium hidden md:block">
+                <a href="#about" class="hover:text-primary transition-colors">About</a>
+                <a href="#skills" class="hover:text-primary transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-primary transition-colors">Projects</a>
+                <a href="#data" class="hover:text-primary transition-colors">Data</a>
+                <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-24">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="min-h-[90vh] flex flex-col justify-center items-start pt-10 relative">
+            <p class="text-primary font-mono mb-4 text-lg reveal">Hello, I am</p>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-4 tracking-tight reveal delay-100">Amit Sharma.</h1>
+            <h2 class="text-4xl md:text-6xl font-bold text-slate-400 mb-6 tracking-tight reveal delay-200">Software Engineer & Data Analyst.</h2>
+            <p class="max-w-2xl text-lg text-slate-400 mb-10 leading-relaxed reveal delay-300">
+                Engineering scalable systems and extracting actionable insights from complex data. 
+                I bridge the gap between building robust applications and analyzing the data they generate.
+            </p>
+            <div class="flex gap-4 reveal delay-300">
+                <a href="#projects" class="px-8 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-semibold hover:scale-105 transition-transform">
+                    View Projects
+                </a>
+                <a href="#contact" class="px-8 py-3 rounded-lg border border-white/20 hover:bg-white/5 font-semibold transition-colors glass">
+                    Contact Me
+                </a>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+                <i data-lucide="chevron-down" class="w-8 h-8"></i>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-20">
+            <h3 class="text-3xl font-bold mb-10 flex items-center gap-4 reveal">
+                <span class="text-primary font-mono text-xl">01.</span> About Me
+                <div class="h-[1px] bg-white/10 flex-grow ml-4"></div>
+            </h3>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="text-slate-400 space-y-4 leading-relaxed reveal delay-100">
+                    <p>My journey sits at the intersection of creation and analysis. As a Software Engineer, I enjoy building pixel-perfect, performant web applications. As a Data Analyst, I dive deep into datasets to find patterns that drive business decisions.</p>
+                    <p>Currently a student, I am constantly learning and adapting. I believe that understanding both how to build a system and how to interpret its data makes me a unique asset to any technical team.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-lg reveal delay-200">
+                    <h4 class="text-xl font-bold text-white mb-4">Education</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <h5 class="text-primary font-semibold">B.Tech in Computer Science</h5>
+                            <p class="text-sm text-slate-400">XYZ University • 2022 - 2026</p>
+                        </div>
+                        <div>
+                            <h5 class="text-secondary font-semibold">Data Analytics Certification</h5>
+                            <p class="text-sm text-slate-400">Google • 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="py-20">
+            <h3 class="text-3xl font-bold mb-10 flex items-center gap-4 reveal">
+                <span class="text-primary font-mono text-xl">02.</span> Technical Arsenal
+                <div class="h-[1px] bg-white/10 flex-grow ml-4"></div>
+            </h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Dev Skills -->
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-lg hover:border-primary/50 transition-colors reveal delay-100">
+                    <h4 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                        <i data-lucide="code-2" class="text-primary"></i> Development
+                    </h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">HTML5 / CSS3</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">JavaScript</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">React.js</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Tailwind CSS</span>
+                    </div>
+                </div>
+                <!-- Data Skills -->
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-lg hover:border-primary/50 transition-colors reveal delay-200">
+                    <h4 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                        <i data-lucide="database" class="text-secondary"></i> Data
+                    </h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Python</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">SQL</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Excel</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Power BI</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Pandas</span>
+                    </div>
+                </div>
+                <!-- Tools Skills -->
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-lg hover:border-primary/50 transition-colors reveal delay-300">
+                    <h4 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                        <i data-lucide="terminal" class="text-emerald-400"></i> Tools
+                    </h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Git & GitHub</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">VS Code</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Jupyter</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-white/10 text-slate-300 font-mono">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="py-20">
+            <h3 class="text-3xl font-bold mb-10 flex items-center gap-4 reveal">
+                <span class="text-primary font-mono text-xl">03.</span> Featured Projects
+                <div class="h-[1px] bg-white/10 flex-grow ml-4"></div>
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-white/10 to-white/5 border border-white/10 backdrop-blur-md group hover:-translate-y-2 transition-transform duration-300 flex flex-col reveal delay-100">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded bg-secondary/20 text-secondary">Data</span>
+                        <div class="flex gap-3 text-slate-400">
+                            <a href="#" class="hover:text-white transition-colors"><i data-lucide="github"></i></a>
+                            <a href="#" class="hover:text-white transition-colors"><i data-lucide="external-link"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Predictive Sales Engine</h4>
+                    <p class="text-slate-400 mb-6 flex-grow">Built a machine learning pipeline to forecast Q4 sales with 92% accuracy using historical CRM data.</p>
+                    <div class="flex gap-3 font-mono text-xs text-slate-500">
+                        <span>Python</span><span>Scikit-Learn</span><span>SQL</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-b from-white/10 to-white/5 border border-white/10 backdrop-blur-md group hover:-translate-y-2 transition-transform duration-300 flex flex-col reveal delay-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded bg-primary/20 text-primary">Software</span>
+                        <div class="flex gap-3 text-slate-400">
+                            <a href="#" class="hover:text-white transition-colors"><i data-lucide="github"></i></a>
+                            <a href="#" class="hover:text-white transition-colors"><i data-lucide="external-link"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors">DevMetrics Dashboard</h4>
+                    <p class="text-slate-400 mb-6 flex-grow">A full-stack dashboard tracking developer productivity metrics across multiple GitHub repositories.</p>
+                    <div class="flex gap-3 font-mono text-xs text-slate-500">
+                        <span>HTML/JS</span><span>Node.js</span><span>Tailwind</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA SHOWCASE SECTION -->
+        <section id="data" class="py-20">
+            <h3 class="text-3xl font-bold mb-10 flex items-center gap-4 reveal">
+                <span class="text-primary font-mono text-xl">04.</span> Data Insights
+                <div class="h-[1px] bg-white/10 flex-grow ml-4"></div>
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-lg reveal delay-100">
+                    <h4 class="text-lg font-bold mb-4 text-center">Model Training Accuracy</h4>
+                    <canvas id="lineChart"></canvas>
+                    <p class="text-xs text-center mt-4 text-slate-400">Demonstrating iterative improvement in predictive modeling.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-lg reveal delay-200">
+                    <h4 class="text-lg font-bold mb-4 text-center">Tech Stack Utilization</h4>
+                    <canvas id="barChart"></canvas>
+                    <p class="text-xs text-center mt-4 text-slate-400">Distribution of tools across deployed projects.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-32 text-center max-w-2xl mx-auto reveal">
+            <h3 class="text-primary font-mono mb-4 text-lg">05. What's Next?</h3>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Get In Touch</h2>
+            <p class="text-slate-400 mb-10">Whether you have a question, a project proposition, or just want to say hi, my inbox is always open. I'll try my best to get back to you!</p>
+            <a href="mailto:hello@itsamit.dev" class="inline-block px-8 py-4 rounded-lg bg-transparent border-2 border-primary text-primary font-bold hover:bg-primary/10 transition-colors">
+                Say Hello
+            </a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-8 border-t border-white/10 mt-20">
+        <div class="flex justify-center gap-6 mb-4">
+            <a href="#" class="text-slate-500 hover:text-primary transition-colors"><i data-lucide="github"></i></a>
+            <a href="#" class="text-slate-500 hover:text-primary transition-colors"><i data-lucide="linkedin"></i></a>
+            <a href="mailto:hello@itsamit.dev" class="text-slate-500 hover:text-primary transition-colors"><i data-lucide="mail"></i></a>
+        </div>
+        <p class="text-slate-500 font-mono text-sm">
+            Built with HTML, CSS & JS <br/>
+            Designed by Amit Sharma &copy; 2026
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Scroll Animation Observer (Replaces Framer Motion)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Chart.js Global Config
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.scale.grid.color = '#1e293b';
+
+        // 4. Initialize Line Chart
+        const ctxLine = document.getElementById('lineChart').getContext('2d');
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Model Accuracy (%)',
+                    data: [78, 82, 85, 89, 92, 95],
+                    borderColor: '#38bdf8',
+                    backgroundColor: 'rgba(56, 189, 248, 0.2)',
+                    tension: 0.4,
+                    fill: true,
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        // 5. Initialize Bar Chart
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Python', 'SQL', 'JS/HTML', 'Excel', 'Power BI'],
+                datasets: [{
+                    label: 'Projects Completed',
+                    data: [12, 19, 8, 15, 10],
+                    backgroundColor: '#818cf8',
+                    borderRadius: 4,
+                }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+</body>
+</html>
